@@ -29,6 +29,13 @@ async function run() {
 
     const reviewsCollection = client.db("game-reviews").collection("reviews")
 
+    // get method for getting all data 
+    app.get('/addReviews', async(req, res)=> {
+        const result = await reviewsCollection.find().sort({rating: 1}).limit(6).toArray()
+        res.send(result)
+    })
+    
+    // post method for creating data 
     app.post('/addReviews', async(req, res) => {
         const data = req.body
         const result = await reviewsCollection.insertOne(data)
