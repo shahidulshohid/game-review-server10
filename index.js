@@ -35,6 +35,12 @@ async function run() {
         res.send(result)
     })
 
+    //get method for getting all data 
+    app.get('/allReviews', async(req, res) => {
+      const result = await reviewsCollection.find()
+      res.send(result)
+    })
+
     // get method for getting one data 
     app.get('/addReviews/:id', async(req, res) => {
       const id = req.params.id 
