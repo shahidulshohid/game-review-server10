@@ -50,6 +50,12 @@ async function run() {
     })
 
     // delete method from delete allReviews 
+    app.delete('/allReviews/:id', async(req, res) => {
+      const id = req.params.id 
+      const query = {_id: new ObjectId}
+      const result = await reviewsCollection.deleteOne(query)
+      res.send(result)
+    })
 
 
     // get method for getting one details data 
