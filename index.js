@@ -102,7 +102,29 @@ async function run() {
       res.send(result);
     });
 
+
     //watchList collection start from here
+    app.get('/watchList', async(req, res) => {
+      const result = await watchListCollection.find().toArray()
+      res.send(result)
+    })
+    
+    //get method for getting one data for watchList 
+    app.get('/watchList/:id', async(req, res) => {
+      const id = req.params
+      const query = {_id: new ObjectId(id)}
+      const result =await watchListCollection.findOne(query)
+      res.send(result)
+    })
+
+    // delete method for delete from watchList 
+    app.delete('/watchList/:id', async(req, res) => {
+      const id = req.params.id 
+      const query = {_id: new ObjectId(id)}
+      const result = await watchListCollection.deleteOne(query)
+      res.send(result)
+    })
+
     app.post('/watchList', async(req, res) => {
       const newWatchList = req.body
       const result = await watchListCollection.insertOne(newWatchList)
