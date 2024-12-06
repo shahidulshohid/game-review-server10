@@ -28,6 +28,8 @@ async function run() {
 
     const reviewsCollection = client.db("game-reviews").collection("reviews");
 
+    const watchListCollection = client.db("game-reviews").collection("WatchList");
+
     // get method for getting all height rated data
     app.get("/addReviews", async (req, res) => {
       const result = await reviewsCollection
@@ -99,6 +101,14 @@ async function run() {
       const result = await reviewsCollection.insertOne(data);
       res.send(result);
     });
+
+    //watchList collection start from here
+    app.post('/watchList', async(req, res) => {
+      const newWatchList = req.body
+      const result = await watchListCollection.insertOne(newWatchList)
+      res.send(result)
+    })
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log(
