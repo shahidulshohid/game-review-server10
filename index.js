@@ -29,19 +29,30 @@ async function run() {
 
     const reviewsCollection = client.db("game-reviews").collection("reviews")
 
-    // get method for getting all data 
+    // get method for getting all height rated data 
     app.get('/addReviews', async(req, res)=> {
         const result = await reviewsCollection.find().sort({rating: 1}).limit(6).toArray()
         res.send(result)
     })
 
-    //get method for getting all data 
-    app.get('/allReviews', async(req, res) => {
-      const result = await reviewsCollection.find()
+    //get method for getting all reviews data  
+    app.get('/allReviews', async(req, res)=> {
+        const result = await reviewsCollection.find().toArray()
+        res.send(result)
+    })
+
+    //get method for getting one allReviews data
+    app.get('/allReviews/:id', async(req, res) => {
+      const id = req.params.id 
+      const query = {_id: new ObjectId(id)}
+      const result = await reviewsCollection.findOne(query)
       res.send(result)
     })
 
-    // get method for getting one data 
+    // delete method from delete allReviews 
+
+
+    // get method for getting one details data 
     app.get('/addReviews/:id', async(req, res) => {
       const id = req.params.id 
       const query = {_id: new ObjectId(id)}
